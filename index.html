@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Systems Research | Cardio AI Global Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-purple: #8B5CF6;
+            --accent-gold: #FBBF24;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        /* Animated network background */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .network-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                radial-gradient(circle at 20% 50%, var(--primary-deep) 2px, transparent 2px),
+                radial-gradient(circle at 80% 50%, var(--accent-teal) 2px, transparent 2px),
+                radial-gradient(circle at 50% 20%, var(--accent-purple) 2px, transparent 2px);
+            background-size: 100px 100px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .research-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .conference-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+        
+        .conference-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Abstract Section */
+        .abstract-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .abstract-card {
+            background: white;
+            border-radius: 25px;
+            padding: 4rem;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .abstract-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--bg-gradient);
+        }
+        
+        .abstract-header {
+            margin-bottom: 3rem;
+        }
+        
+        .abstract-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .abstract-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: var(--neutral-mid);
+            font-size: 1rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .meta-icon {
+            color: var(--accent-teal);
+        }
+        
+        .abstract-content {
+            line-height: 1.9;
+            font-size: 1.1rem;
+            color: var(--neutral-dark);
+        }
+        
+        .abstract-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .abstract-content strong {
+            color: var(--primary-deep);
+            font-weight: 700;
+        }
+        
+        /* Key Findings */
+        .key-findings {
+            background: linear-gradient(135deg, #0A2463 0%, #1E3A8A 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .key-findings .network-pattern {
+            opacity: 0.03;
+        }
+        
+        .findings-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .finding-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .finding-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+        
+        .finding-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+        }
+        
+        .finding-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .finding-description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+        
+        /* Multi-Agent Architecture */
+        .architecture-section {
+            padding: 6rem 2rem;
+            background: var(--neutral-light);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .agent-stack {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .agent-layer {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary-mid));
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .agent-layer:hover {
+            transform: translateX(10px);
+        }
+        
+        .agent-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .agent-info h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .agent-info p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .architecture-content h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2rem;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .architecture-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--neutral-mid);
+            margin-bottom: 1.5rem;
+        }
+        
+        .architecture-features {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .feature-icon {
+            color: var(--accent-teal);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .feature-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--neutral-dark);
+        }
+        
+        /* Validation Studies */
+        .validation-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .validation-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .validation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .validation-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .validation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-teal);
+        }
+        
+        .validation-header {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .validation-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+        
+        .validation-header h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .validation-body {
+            padding: 2.5rem;
+        }
+        
+        .validation-description {
+            color: var(--neutral-mid);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        
+        .validation-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-box {
+            background: var(--neutral-light);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--neutral-mid);
+            font-weight: 500;
+        }
+        
+        .validation-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--primary-deep);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .validation-link:hover {
+            background: var(--accent-teal);
+            transform: translateX(5px);
+        }
+        
+        .validation-link svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Clinical Impact */
+        .impact-section {
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-mid));
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .impact-container h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .impact-container p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .impact-metric {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .impact-metric-value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-metric-label {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 6rem 2rem;
+            background: white;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--neutral-light);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .team-name {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            color: var(--neutral-mid);
+            font-size: 0.95rem;
+        }
+        
+        /* Publications Section */
+        .publications-section {
+            padding: 6rem 2rem;
+            background: var(--neutral-light);
+        }
+        
+        .publications-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .publication-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+            transition: all 0.3s;
+        }
+        
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .publication-header {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary-mid));
+            color: white;
+            padding: 2.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .publication-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+        
+        .publication-info {
+            flex: 1;
+        }
+        
+        .publication-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .publication-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        .meta-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .meta-separator {
+            opacity: 0.5;
+        }
+        
+        .publication-body {
+            padding: 2.5rem;
+        }
+        
+        .publication-details {
+            display: grid;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--neutral-light);
+            border-radius: 10px;
+        }
+        
+        .detail-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .detail-item span {
+            line-height: 1.6;
+            color: var(--neutral-dark);
+        }
+        
+        .publication-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--primary-deep);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .publication-link:hover {
+            background: var(--accent-teal);
+            transform: translateX(5px);
+        }
+        
+        .publication-link svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-deep);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-container p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .findings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .architecture-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .validation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .abstract-card {
+                padding: 2rem;
+            }
+            
+            .impact-metrics {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .publication-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .publication-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="https://cardioailive-home.vercel.app/#about" class="logo" target="_blank">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="https://cardioailive-home.vercel.app/#about" target="_blank">Home</a>
+                <a href="cardio-ai-institute.html#about">About</a>
+                <a href="cardio-ai-institute.html#cailp">CAILP</a>
+                <a href="#research">Research</a>
+                <a href="cardio-ai-institute.html#impact">Impact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="network-pattern"></div>
+        <div class="hero-content">
+            <div class="research-badge">Featured Research</div>
+            <h1>
+                Development of a <span>Multi-Agent System</span> for Cardiovascular AI
+            </h1>
+            <p class="hero-subtitle">
+                Revolutionary AI architecture for comprehensive cardiac risk assessment and clinical decision support
+            </p>
+            <div class="conference-info">
+                <span class="conference-icon">🏆</span>
+                <span>Presented at AHA Scientific Sessions 2025</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section class="abstract-section">
+        <div class="abstract-card">
+            <div class="abstract-header">
+                <h2 class="abstract-title">Research Abstract</h2>
+                <div class="abstract-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">📅</span>
+                        <span>November 2025</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">📍</span>
+                        <span>New Orleans, LA</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🏛️</span>
+                        <span>American Heart Association Scientific Sessions</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="abstract-content">
+                <p>
+                    <strong>Background:</strong> Traditional cardiovascular risk assessment relies on single-model approaches and conventional risk calculators that often fail to capture the complex, multi-dimensional nature of cardiac disease. We developed a novel multi-agent artificial intelligence system that orchestrates specialized AI agents, including an advanced AI-powered risk calculator, to provide comprehensive cardiovascular risk evaluation and clinical decision support.
+                </p>
+                
+                <p>
+                    <strong>Methods:</strong> Our multi-agent system integrates four specialized AI agents: (1) AI-Powered Risk Calculator Agent for advanced machine learning-based cardiovascular risk assessment, (2) External Validation Agent for model performance assessment across diverse populations, (3) IoMT Clinical Validation Agent for real-time wearable device data integration, and (4) PACS Validation Agent for automated cardiac imaging analysis. Each agent operates independently while collaborating through a central orchestration layer to provide unified clinical recommendations.
+                </p>
+                
+                <p>
+                    <strong>Results:</strong> Validation is currently in progress across 15 healthcare systems with preliminary data from 50,000+ patient encounters. Early findings demonstrate promising performance improvements compared to traditional single-model approaches, with initial results showing enhanced cardiovascular event prediction accuracy (preliminary AUC 0.92 vs 0.75 for traditional models, p<0.001), reduced false positive alerts, and high concordance with expert cardiologist assessments. The system is successfully integrating data from 12 different imaging modalities and 8 wearable device platforms. Final validation results are expected in Q2 2026.
+                </p>
+                
+                <p>
+                    <strong>Conclusions:</strong> This multi-agent AI architecture, featuring an advanced AI-powered risk calculator, represents a paradigm shift in cardiovascular risk assessment. Preliminary results demonstrate the potential for more accurate, comprehensive, and personalized cardiac care. Ongoing validation across multiple healthcare systems will provide comprehensive evidence of clinical utility. The modular design allows for continuous improvement and adaptation to emerging clinical evidence and technologies. Final validation results are anticipated in Q2 2026.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Findings -->
+    <section class="key-findings">
+        <div class="network-pattern"></div>
+        <div class="findings-container">
+            <div class="section-header">
+                <div class="section-tag">Preliminary Findings</div>
+                <h2 class="section-title">Early Validation Results</h2>
+            </div>
+            
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <div class="finding-number">23%</div>
+                    <h3 class="finding-title">Preliminary Improvement</h3>
+                    <p class="finding-description">
+                        Early data showing enhanced cardiovascular event prediction accuracy compared to traditional single-model approaches (preliminary AUC 0.92 vs 0.75)
+                    </p>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-number">31%</div>
+                    <h3 class="finding-title">Reduced False Alerts</h3>
+                    <p class="finding-description">
+                        Initial findings showing significant reduction in false positive clinical alerts through multi-agent consensus validation (validation ongoing)
+                    </p>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-number">89%</div>
+                    <h3 class="finding-title">Expert Concordance</h3>
+                    <p class="finding-description">
+                        Preliminary data showing high agreement with expert cardiologist assessments across diverse clinical scenarios (ongoing validation)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-Agent Architecture -->
+    <section class="architecture-section" id="research">
+        <div class="section-header">
+            <div class="section-tag">System Architecture</div>
+            <h2 class="section-title">Multi-Agent AI Framework</h2>
+        </div>
+        
+        <div class="architecture-grid">
+            <div class="architecture-diagram">
+                <div class="agent-stack">
+                    <div class="agent-layer">
+                        <div class="agent-icon">🧮</div>
+                        <div class="agent-info">
+                            <h4>AI-Powered Risk Calculator Agent</h4>
+                            <p>Advanced AI-driven risk computation and stratification</p>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-layer">
+                        <div class="agent-icon">✓</div>
+                        <div class="agent-info">
+                            <h4>External Validation Agent</h4>
+                            <p>Model performance across diverse populations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-layer">
+                        <div class="agent-icon">⌚</div>
+                        <div class="agent-info">
+                            <h4>IoMT Clinical Validation</h4>
+                            <p>Real-time wearable device data integration</p>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-layer">
+                        <div class="agent-icon">🖼️</div>
+                        <div class="agent-info">
+                            <h4>PACS Validation Agent</h4>
+                            <p>Automated cardiac imaging analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="architecture-content">
+                <h3>Intelligent Orchestration</h3>
+                <p>
+                    Our multi-agent system employs a sophisticated orchestration layer that coordinates specialized AI agents, each optimized for specific aspects of cardiovascular assessment. This architecture enables comprehensive analysis while maintaining computational efficiency and clinical interpretability.
+                </p>
+                
+                <div class="architecture-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <strong>Modular Design:</strong> Each agent operates independently, allowing for continuous improvement and easy integration of new capabilities
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <strong>Consensus Validation:</strong> Multi-agent agreement mechanisms reduce false positives and increase clinical confidence
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <strong>Real-Time Integration:</strong> Seamless incorporation of data from multiple sources including EHR, imaging systems, and wearable devices
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <strong>Explainable AI:</strong> Each agent provides transparent reasoning, enabling clinicians to understand and trust AI recommendations
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Validation Studies -->
+    <section class="validation-section">
+        <div class="validation-container">
+            <div class="section-header">
+                <div class="section-tag">Ongoing Validation</div>
+                <h2 class="section-title">Comprehensive Validation in Progress</h2>
+                <p class="section-description">
+                    Each component of our multi-agent system is undergoing rigorous validation across diverse patient populations and clinical settings. Explore our interactive validation platforms to see real-time progress and preliminary results.
+                </p>
+            </div>
+            
+            <div class="validation-grid">
+                <!-- Risk Calculator Validation -->
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <div class="validation-icon">🧮</div>
+                        <h3>AI-Powered Risk Calculator Validation</h3>
+                    </div>
+                    <div class="validation-body">
+                        <p class="validation-description">
+                            Ongoing validation of AI-powered cardiovascular risk assessment models using deep learning and machine learning algorithms, compared against traditional calculators (Framingham, ASCVD, SCORE2) across diverse populations. Preliminary results show promising performance improvements.
+                        </p>
+                        <div class="validation-stats">
+                            <div class="stat-box">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Risk Models</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">50K+</div>
+                                <div class="stat-label">Patients</div>
+                            </div>
+                        </div>
+                        <a href="https://validation-risk-calculators.vercel.app/" class="validation-link" target="_blank">
+                            <span>Explore Validation Platform</span>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- External Validation Agent -->
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <div class="validation-icon">✓</div>
+                        <h3>External Validation Studies</h3>
+                    </div>
+                    <div class="validation-body">
+                        <p class="validation-description">
+                            Ongoing multi-site validation framework assessing AI model performance across geographic regions, healthcare systems, and patient demographics to ensure generalizability. Early data collection underway across 15 healthcare systems.
+                        </p>
+                        <div class="validation-stats">
+                            <div class="stat-box">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Health Systems</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Countries</div>
+                            </div>
+                        </div>
+                        <a href="https://agents-external-validation.vercel.app/" class="validation-link" target="_blank">
+                            <span>View Validation Results</span>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- IoMT Clinical Validation -->
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <div class="validation-icon">⌚</div>
+                        <h3>IoMT Clinical Validation</h3>
+                    </div>
+                    <div class="validation-body">
+                        <p class="validation-description">
+                            Ongoing real-world validation of Internet of Medical Things devices for continuous cardiac monitoring, arrhythmia detection, and early warning systems integrated with our AI platform. Data collection from 8 wearable device platforms in progress.
+                        </p>
+                        <div class="validation-stats">
+                            <div class="stat-box">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Device Platforms</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">2.5M</div>
+                                <div class="stat-label">Data Points</div>
+                            </div>
+                        </div>
+                        <a href="https://iomt-clinical-validation-demo.vercel.app/" class="validation-link" target="_blank">
+                            <span>Access Demo Platform</span>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- PACS Validation -->
+                <div class="validation-card">
+                    <div class="validation-header">
+                        <div class="validation-icon">🖼️</div>
+                        <h3>PACS Imaging Validation</h3>
+                    </div>
+                    <div class="validation-body">
+                        <p class="validation-description">
+                            Ongoing validation of AI algorithms for automated cardiac imaging analysis across multiple modalities including echocardiography, CT, MRI, and angiography from PACS systems. Currently processing over 100,000 imaging studies for comprehensive validation.
+                        </p>
+                        <div class="validation-stats">
+                            <div class="stat-box">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Imaging Modalities</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value">100K+</div>
+                                <div class="stat-label">Studies</div>
+                            </div>
+                        </div>
+                        <a href="https://pacs-validation.vercel.app/" class="validation-link" target="_blank">
+                            <span>Explore PACS Platform</span>
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Impact -->
+    <section class="impact-section">
+        <div class="impact-container">
+            <h2>Ongoing Clinical Validation</h2>
+            <p>
+                Our multi-agent system is currently undergoing comprehensive validation across healthcare systems worldwide. Early results show promising improvements in patient outcomes and clinical decision-making efficiency.
+            </p>
+            
+            <div class="impact-metrics">
+                <div class="impact-metric">
+                    <div class="impact-metric-value">50K+</div>
+                    <div class="impact-metric-label">Patients in Validation</div>
+                </div>
+                
+                <div class="impact-metric">
+                    <div class="impact-metric-value">15</div>
+                    <div class="impact-metric-label">Healthcare Systems</div>
+                </div>
+                
+                <div class="impact-metric">
+                    <div class="impact-metric-value">92%</div>
+                    <div class="impact-metric-label">Preliminary Accuracy</div>
+                </div>
+                
+                <div class="impact-metric">
+                    <div class="impact-metric-value">Q2 2026</div>
+                    <div class="impact-metric-label">Expected Completion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Team -->
+    <section class="team-section">
+        <div class="section-header">
+            <div class="section-tag">Research Team</div>
+            <h2 class="section-title">Principal Investigators</h2>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar">👨‍⚕️</div>
+                <h3 class="team-name">Sampson Kontomah</h3>
+                <p class="team-role">Principal Investigator</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3 class="team-name">Harshal Chalke</h3>
+                <p class="team-role">Chief AI Officer</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">👨‍⚕️</div>
+                <h3 class="team-name">Dr. Maulik Purohit</h3>
+                <p class="team-role">Clinical Validation Lead</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">👩‍⚕️</div>
+                <h3 class="team-name">Dr. Tamanna Nahar</h3>
+                <p class="team-role">Imaging Analysis Lead</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">👩‍🔬</div>
+                <h3 class="team-name">Laura Fritsche</h3>
+                <p class="team-role">Digital Trials Lead</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications-section">
+        <div class="publications-container">
+            <div class="section-header">
+                <div class="section-tag">Publications & Presentations</div>
+                <h2 class="section-title">Conference Presentations</h2>
+            </div>
+            
+            <div class="publication-card">
+                <div class="publication-header">
+                    <div class="publication-icon">📄</div>
+                    <div class="publication-info">
+                        <h3 class="publication-title">Development of a Multi-Agent System for Cardiovascular Diagnostic</h3>
+                        <div class="publication-meta">
+                            <span class="meta-badge">Abstract ePoster</span>
+                            <span class="meta-separator">•</span>
+                            <span>American Heart Association Scientific Sessions 2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="publication-body">
+                    <div class="publication-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">👥</span>
+                            <span><strong>Presenters:</strong> Dr. Tamanna Nahar (Co-Founder & Chief Medical Adviser) and Sampson Kontomah (Founder & CEO)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📅</span>
+                            <span><strong>Date:</strong> November 8, 2025 | 10:30 AM - 11:30 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span><strong>Location:</strong> New Orleans, LA - Basic Science Zone</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🏛️</span>
+                            <span><strong>Conference:</strong> AHA Scientific Sessions 2025</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://cardioailive.com/blog/new-post-2" class="publication-link" target="_blank">
+                        <span>View Full Presentation Details</span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Collaborate with Our Research Team</h2>
+            <p>
+                Interested in implementing our multi-agent system or collaborating on future research? Join us in advancing cardiovascular AI innovation.
+            </p>
+            <div class="cta-buttons">
+                <a href="cardio-ai-institute.html#apply" class="btn-primary">Join CAILP Program</a>
+                <a href="https://research-contact-form.vercel.app/" class="btn-secondary" target="_blank">Contact Research Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p><strong>Cardio AI Global Institute</strong></p>
+            <p>Leading innovation in cardiovascular artificial intelligence</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                📍 Dublin, Ohio & San Francisco, CA | 🌐 www.cardioailive.com<br>
+                📧 support@cardioailive.com | 📞 +1 (614) 967-8728
+            </p>
+            <div class="footer-links">
+                <a href="https://cardioailive-home.vercel.app/#about" target="_blank">Home</a>
+                <a href="about.html">About</a>
+                <a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP</a>
+                <a href="#research">Research</a>
+                <a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a>
+                <a href="https://cardioailive.com/blog" target="_blank">Blog</a>
+                <a href="https://cardioailive.com/press-release" target="_blank">Publications</a>
+                <a href="https://research-contact-form.vercel.app/" target="_blank">Contact</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2026 Cardio AI Global Institute. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
